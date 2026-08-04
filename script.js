@@ -175,67 +175,6 @@ document.querySelectorAll('.case-card').forEach(card => {
       isFlipped = true;
     }
   });
-});
-
-const style = document.createElement('style');
-style.textContent = `
-  .case-card {
-    perspective: 1000px;
-    cursor: pointer;
-  }
-  
-  .case-front, .case-back {
-    transition: transform 0.6s ease-in-out;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-  }
-  
-  .case-back {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    transform: rotateY(180deg);
-  }
-  
-  .case-card.flipped .case-front {
-    transform: rotateY(-180deg);
-  }
-  
-  .case-card.flipped .case-back {
-    transform: rotateY(0deg);
-  }
-`;
-document.head.appendChild(style);
-  .case-card {
-    perspective: 1000px;
-  }
-  .case-card.flipped .case-front {
-    transform: rotateY(-180deg);
-    opacity: 0;
-    pointer-events: none;
-  }
-  .case-card.flipped .case-back {
-    transform: rotateY(0deg);
-    opacity: 1;
-    pointer-events: auto;
-  }
-  .case-front, .case-back {
-    transition: all 0.6s ease-in-out;
-  }
-`;
-document.head.appendChild(style);
-  
-  card.style.cursor = 'pointer';
-  card.style.touchAction = 'manipulation';
-});
-
-const oldStyles = Array.from(document.querySelectorAll('style')).filter(s => 
-  s.textContent.includes('case-card.flipped')
-);
-oldStyles.forEach(s => s.remove());
-
 // ─── 8. FORM SUBMIT ────────────────────────────────────────────────────
 const form = document.getElementById('contactForm');
 if (form) {
