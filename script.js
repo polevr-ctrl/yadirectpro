@@ -161,20 +161,19 @@ if (timelineLine) {
 
 // ─── 7. CASE CARDS — touch support (flip on tap) ───────────────────────
 document.querySelectorAll('.case-card').forEach(card => {
-  let isFlipped = false;
-  
-  card.addEventListener('click', function(e) {
-    // Не открывать ссылки внутри карточки
-    if (e.target.closest('a')) return;
-    
-    if (isFlipped) {
-      card.classList.remove('flipped');
-      isFlipped = false;
-    } else {
-      card.classList.add('flipped');
-      isFlipped = true;
-    }
+  card.addEventListener('click', () => {
+    card.classList.toggle('flipped');
   });
+});
+
+// Patch CSS for touch flip
+const style = document.createElement('style');
+style.textContent = `
+  .case-card.flipped .case-front { transform: rotateY(-180deg); }
+  .case-card.flipped .case-back  { transform: rotateY(0deg); }
+`;
+document.head.appendChild(style);
+
 // ─── 8. FORM SUBMIT ────────────────────────────────────────────────────
 const form = document.getElementById('contactForm');
 if (form) {
