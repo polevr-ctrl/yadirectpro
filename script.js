@@ -161,18 +161,53 @@ if (timelineLine) {
 
 // ─── 7. CASE CARDS — touch support (flip on tap) ───────────────────────
 document.querySelectorAll('.case-card').forEach(card => {
-  card.addEventListener('click', () => {
-    card.classList.toggle('flipped');
-  });
+  let isFlipped = false;
   
-  // Ждём завершения анимации перед следующим кликом
-  card.addEventListener('transitionend', () => {
-    // Анимация завершилась
+  card.addEventListener('click', function(e) {
+    // Не открывать ссылки внутри карточки
+    if (e.target.closest('a')) return;
+    
+    if (isFlipped) {
+      card.classList.remove('flipped');
+      isFlipped = false;
+    } else {
+      card.classList.add('flipped');
+      isFlipped = true;
+    }
   });
 });
 
 const style = document.createElement('style');
 style.textContent = `
+  .case-card {
+    perspective: 1000px;
+    cursor: pointer;
+  }
+  
+  .case-front, .case-back {
+    transition: transform 0.6s ease-in-out;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  
+  .case-back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotateY(180deg);
+  }
+  
+  .case-card.flipped .case-front {
+    transform: rotateY(-180deg);
+  }
+  
+  .case-card.flipped .case-back {
+    transform: rotateY(0deg);
+  }
+`;
+document.head.appendChild(style);
   .case-card {
     perspective: 1000px;
   }
