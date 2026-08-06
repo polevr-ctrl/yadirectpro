@@ -1,3 +1,4 @@
+html { scroll-behavior: smooth; }
 /* ===========================
    RESET & BASE
 =========================== */
@@ -695,7 +696,7 @@ section { padding: 100px 0; }
 }
 .form-input::placeholder, .form-textarea::placeholder { color: var(--muted); }
 .form-textarea { resize: vertical; }
-.form-btn { width: 100%; font-size: 1.05rem; padding: 18px; }
+.write-btn { display: inline-block; font-size: 1.1rem; padding: 18px 60px; text-decoration: none; }
 .contact-note { margin-top: 1rem; font-size: 0.82rem; color: var(--muted); text-align: center; }
 
 /* ===========================
