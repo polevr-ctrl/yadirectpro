@@ -778,3 +778,67 @@ section { padding: 100px 0; }
   box-shadow: 0 10px 30px rgba(255, 92, 0, 0.5);
   transition: all 0.3s ease;
 }
+/* ===========================
+   ЖИВЫЕ ЭМОДЗИ в блоке "Почему реклама не работает"
+=========================== */
+.pain-icon {
+  display: inline-block;
+  transform-origin: center;
+}
+
+/* 😤 1-я — злость, "выпускает пар" (дрожит + дёргается) */
+.pain-card:nth-child(1) .pain-icon {
+  animation: angry-shake 1.8s ease-in-out infinite;
+}
+@keyframes angry-shake {
+  0%, 60%, 100% { transform: rotate(0) scale(1); }
+  65% { transform: rotate(-6deg) scale(1.08); }
+  70% { transform: rotate(6deg) scale(1.12); }
+  75% { transform: rotate(-6deg) scale(1.12); }
+  80% { transform: rotate(4deg) scale(1.08); }
+  85% { transform: rotate(0) scale(1); }
+}
+
+/* 😵 2-я — "глаза кругом", голова качается по кругу */
+.pain-card:nth-child(2) .pain-icon {
+  animation: dizzy-spin 2.2s linear infinite;
+}
+@keyframes dizzy-spin {
+  0%   { transform: rotate(0deg) translateX(2px); }
+  25%  { transform: rotate(6deg) translateY(2px); }
+  50%  { transform: rotate(0deg) translateX(-2px); }
+  75%  { transform: rotate(-6deg) translateY(-2px); }
+  100% { transform: rotate(0deg) translateX(2px); }
+}
+
+/* 🤯 3-я — "взрыв мозга", резкое увеличение-пульс */
+.pain-card:nth-child(3) .pain-icon {
+  animation: mind-blown 1.6s ease-in-out infinite;
+}
+@keyframes mind-blown {
+  0%, 100% { transform: scale(1); }
+  20% { transform: scale(1.25) rotate(-3deg); }
+  35% { transform: scale(0.95); }
+  50% { transform: scale(1.15) rotate(3deg); }
+  65% { transform: scale(1); }
+}
+
+/* 😰 4-я — тревога, мелкая дрожь + подпрыгивание */
+.pain-card:nth-child(4) .pain-icon {
+  animation: nervous-jitter 0.9s ease-in-out infinite;
+}
+@keyframes nervous-jitter {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  20% { transform: translateX(-2px) translateY(-1px); }
+  40% { transform: translateX(2px) translateY(1px); }
+  60% { transform: translateX(-1px) translateY(-2px); }
+  80% { transform: translateX(1px) translateY(1px); }
+}
+/* Кнопки в карточках тарифов — на всю ширину, по центру */
+.price-card .btn-primary,
+.price-card .btn-outline {
+  display: block;
+  width: 100%;
+  text-align: center;
+  box-sizing: border-box;
+}
