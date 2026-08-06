@@ -174,18 +174,7 @@ style.textContent = `
 `;
 document.head.appendChild(style);
 
-// ─── 8. FORM SUBMIT ────────────────────────────────────────────────────
-const form = document.getElementById('contactForm');
-if (form) {
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const btn = form.querySelector('.form-btn');
-    btn.textContent = '✅ Заявка отправлена! Роман скоро свяжется';
-    btn.style.background = 'linear-gradient(135deg,#00C851,#007E33)';
-    btn.disabled = true;
-    form.reset();
-  });
-}
+
 
 // ─── 9. SMOOTH NAV LINKS CLOSE on click ────────────────────────────────
 document.querySelectorAll('a[href^="#"]').forEach(link => {
