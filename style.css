@@ -842,3 +842,82 @@ section { padding: 100px 0; }
   text-align: center;
   box-sizing: border-box;
 }
+/* ===========================
+   ЖИВЫЕ ЧАСТИЦЫ НА ЭМОДЗИ
+=========================== */
+.pain-icon { position: relative; overflow: visible; }
+
+/* 😤 ПАР из ноздрей — две струйки вылетают в стороны */
+.pain-card:nth-child(1) .pain-icon::before,
+.pain-card:nth-child(1) .pain-icon::after {
+  content: "💨";
+  position: absolute;
+  top: 42%;
+  font-size: 0.55em;
+  opacity: 0;
+}
+.pain-card:nth-child(1) .pain-icon::before {
+  right: -14px;
+  animation: steam-right 1.4s ease-out infinite;
+}
+.pain-card:nth-child(1) .pain-icon::after {
+  left: -14px;
+  animation: steam-left 1.4s ease-out infinite;
+  animation-delay: 0.2s;
+}
+@keyframes steam-right {
+  0%   { opacity: 0; transform: translate(0,0) scale(0.4); }
+  30%  { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(22px,-16px) scale(1.4); }
+}
+@keyframes steam-left {
+  0%   { opacity: 0; transform: translate(0,0) scale(0.4); }
+  30%  { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(-22px,-16px) scale(1.4); }
+}
+
+/* 😵 ЗВЁЗДЫ кружат вокруг головы */
+.pain-card:nth-child(2) .pain-icon::before {
+  content: "💫";
+  position: absolute;
+  top: 50%; left: 50%;
+  font-size: 0.5em;
+  margin: -0.25em 0 0 -0.25em;
+  animation: orbit 1.8s linear infinite;
+}
+@keyframes orbit {
+  0%   { transform: rotate(0deg) translateX(24px) rotate(0deg); }
+  100% { transform: rotate(360deg) translateX(24px) rotate(-360deg); }
+}
+
+/* 🤯 ВЗРЫВ извергается вверх из макушки */
+.pain-card:nth-child(3) .pain-icon::before {
+  content: "💥";
+  position: absolute;
+  top: -6px; left: 50%;
+  font-size: 0.6em;
+  margin-left: -0.3em;
+  opacity: 0;
+  animation: erupt 1.3s ease-out infinite;
+}
+@keyframes erupt {
+  0%   { opacity: 0; transform: translateY(8px) scale(0.3); }
+  40%  { opacity: 1; transform: translateY(-8px) scale(1.2); }
+  100% { opacity: 0; transform: translateY(-24px) scale(0.6); }
+}
+
+/* 😰 СЛЕЗА стекает вниз */
+.pain-card:nth-child(4) .pain-icon::before {
+  content: "💧";
+  position: absolute;
+  top: 30%; right: 4px;
+  font-size: 0.45em;
+  opacity: 0;
+  animation: tear-fall 2.2s ease-in infinite;
+}
+@keyframes tear-fall {
+  0%   { opacity: 0; transform: translateY(0) scale(0.8); }
+  15%  { opacity: 1; }
+  70%  { opacity: 1; transform: translateY(24px) scale(1); }
+  100% { opacity: 0; transform: translateY(30px) scale(0.9); }
+}
