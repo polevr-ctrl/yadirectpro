@@ -1,159 +1,72 @@
-# 🔥 ЯДиректПро — Лендинг для директолога Романа
+# Claude Code
 
-Крутой лендинг для специалиста по Яндекс.Директ с анимациями, кейсами и формой отправки заявок.
+![](https://img.shields.io/badge/Node.js-18%2B-brightgreen?style=flat-square) [![npm]](https://www.npmjs.com/package/@anthropic-ai/claude-code)
 
-## 📋 Что внутри
+[npm]: https://img.shields.io/npm/v/@anthropic-ai/claude-code.svg?style=flat-square
 
-- ✨ **Красивые анимации** — частицы на фоне, flip-карточки кейсов, плавные переходы
-- 📱 **Полностью адаптивный** — работает на всех устройствах
-- 📧 **Форма отправки** — интегрирована с Formspree (письма идут на почту)
-- 📊 **Яндекс.Метрика** — отслеживание конверсий и поведения
-- 🎯 **SEO-дружественный** — правильная семантика HTML
-- ⚡ **Быстрый** — чистый HTML/CSS/JS без зависимостей
+Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster by executing routine tasks, explaining complex code, and handling git workflows -- all through natural language commands. Use it in your terminal, IDE, or tag @claude on Github.
 
-## 🚀 Быстрый старт
+**Learn more in the [official documentation](https://code.claude.com/docs/en/overview)**.
 
-### 1. Клонируй репо
-```bash
-git clone https://github.com/USERNAME/yadirectpro.git
-cd yadirectpro
-```
+<img src="./demo.gif" />
 
-### 2. Открой в браузере
-```bash
-# На Windows
-start index.html
+## Get started
+> [!NOTE]
+> Installation via npm is deprecated. Use one of the recommended methods below.
 
-# На Mac
-open index.html
+For more installation options, uninstall steps, and troubleshooting, see the [setup documentation](https://code.claude.com/docs/en/setup).
 
-# На Linux
-xdg-open index.html
-```
+1. Install Claude Code:
 
-## ⚙️ Настройка перед запуском
+    **MacOS/Linux (Recommended):**
+    ```bash
+    curl -fsSL https://claude.ai/install.sh | bash
+    ```
 
-### 📧 Подключение Formspree (отправка формы на почту)
+    **Homebrew (MacOS/Linux):**
+    ```bash
+    brew install --cask claude-code
+    ```
 
-1. Зайди на **formspree.io**
-2. Sign Up → введи свой email
-3. Создай новую форму → скопируй ID (например: `xpwzqkjv`)
-4. Открой `index.html` и найди эту строку:
-   ```html
-   action="https://formspree.io/f/xpwzqkjv"
-   ```
-   Замени `xpwzqkjv` на свой ID
+    **Windows (Recommended):**
+    ```powershell
+    irm https://claude.ai/install.ps1 | iex
+    ```
 
-### 📊 Подключение Яндекс.Метрики (отслеживание)
+    **WinGet (Windows):**
+    ```powershell
+    winget install Anthropic.ClaudeCode
+    ```
 
-1. Зайди на **metrika.yandex.ru**
-2. Добавь счётчик → скопируй номер (8 цифр, например: `98765432`)
-3. В `index.html` найди две строки и замени `98765432` на свой номер:
-   ```js
-   ym(98765432, 'init', { ... });
-   ```
-   ```html
-   <img src="https://mc.yandex.ru/watch/98765432" ... />
-   ```
-4. В `script.js` замени:
-   ```js
-   ym(98765432, 'reachGoal', 'form_submit');
-   ```
+    **NPM (Deprecated):**
+    ```bash
+    npm install -g @anthropic-ai/claude-code
+    ```
 
-## 📁 Структура файлов
+2. Navigate to your project directory and run `claude`.
 
-```
-yadirectpro/
-├── index.html       # HTML структура (все контент здесь)
-├── style.css        # CSS стили и анимации
-├── script.js        # JavaScript (интерактивность)
-└── README.md        # Этот файл
-```
+## Plugins
 
-## 🎨 Что можно менять
+This repository includes several Claude Code plugins that extend functionality with custom commands and agents. See the [plugins directory](./plugins/README.md) for detailed documentation on available plugins.
 
-- **Цвета** — изменяй переменные в `style.css` раздел `:root`
-- **Текст** — все текст в `index.html` (заголовки, кейсы, тарифы)
-- **Фото/Иконки** — замени эмодзи на свои изображения
+## Reporting Bugs
 
-## 🌐 Где развернуть (хостинги)
+We welcome your feedback. Use the `/bug` command to report issues directly within Claude Code, or file a [GitHub issue](https://github.com/anthropics/claude-code/issues).
 
-### 1️⃣ **GitHub Pages** (БЕСПЛАТНО, но медленнее)
+## Connect on Discord
 
-```bash
-# Инициализируй гит
-git init
-git add .
-git commit -m "Initial commit"
+Join the [Claude Developers Discord](https://anthropic.com/discord) to connect with other developers using Claude Code. Get help, share feedback, and discuss your projects with the community.
 
-# Создай репо на GitHub → username/yadirectpro
-git remote add origin https://github.com/USERNAME/yadirectpro.git
-git branch -M main
-git push -u origin main
+## Data collection, usage, and retention
 
-# На GitHub: Settings → Pages → Source: main branch → Save
-# Сайт будет: https://USERNAME.github.io/yadirectpro
-```
+When you use Claude Code, we collect feedback, which includes usage data (such as code acceptance or rejections), associated conversation data, and user feedback submitted via the `/bug` command.
 
-### 2️⃣ **Vercel** (РЕКОМЕНДУЮ! Бесплатно + быстро)
+### How we use your data
 
-```bash
-# Установи Vercel CLI
-npm install -g vercel
+See our [data usage policies](https://code.claude.com/docs/en/data-usage).
 
-# Развернись одной командой
-vercel
-```
-Сайт будет: `https://yadirectpro.vercel.app`
+### Privacy safeguards
 
-### 3️⃣ **Netlify** (Также бесплатно)
+We have implemented several safeguards to protect your data, including limited retention periods for sensitive information, restricted access to user session data, and clear policies against using feedback for model training.
 
-1. Зайди на **netlify.com**
-2. Drag & Drop папку → готово!
-
-### 4️⃣ **Купить домен** (рекомендую Reg.ru или Namecheap)
-
-1. Купи домен `yadirectpro.ru`
-2. Подключи к хостингу (инструкции выше)
-3. Сделай редирект на твой сайт
-
-## 🔧 Кастомизация
-
-### Изменить цвета (в style.css)
-```css
-:root {
-  --orange: #FF5C00;        /* Основной цвет */
-  --dark: #0A0A0F;          /* Фон */
-  --text: #E8E8F0;          /* Текст */
-}
-```
-
-### Изменить кейсы (в index.html)
-Найди секцию `.cases-grid` и обнови текст кейсов.
-
-### Изменить тарифы (в index.html)
-Найди секцию `.pricing-grid` и обнови описание и цены.
-
-## 📈 После запуска
-
-1. **Добавь сайт в Яндекс.Директ** как целевую страницу
-2. **Запусти реекламу** — начинай с тестового бюджета 5000 ₽/день
-3. **Смотри метрику** — какой трафик идёт, сколько заявок
-4. **Улучшай текст** — если мало конверсий, переписывай заголовки
-
-## 💡 Советы для Директа
-
-- ✅ Заголовок страницы = Заголовок объявления в Директе
-- ✅ Кнопка CTA должна быть видна сразу (без скролла)
-- ✅ Мобильная версия — 60% трафика из Директа с телефонов
-- ✅ Форма не должна быть сложной (макс 3 поля)
-- ✅ Добавь `<meta name="google-site-verification">` для подтверждения
-
-## 📞 Контакты
-
-- **Email:** polev_r@mail.ru
-- **Сайт:** https://yadirectpro.vercel.app
-
-## 📄 Лицензия
-
-MIT License — используй как хочешь 🚀
+For full details, please review our [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms) and [Privacy Policy](https://www.anthropic.com/legal/privacy).
