@@ -97,6 +97,49 @@ _tmr.push({id: "3786754", type: "pageView", start: (new Date()).getTime()});
     <div><img src="https://mc.yandex.ru/watch/111301545" style="position:absolute;left:-9999px;" alt=""/></div>
   </noscript>
   <!-- /ЯНДЕКС МЕТРИКА -->
+  <style id="case-report-v1">
+    #cases .container > .section-tag { display:block; }
+    #cases .report-subtitle,#cases .report-note { text-align:center; color:#a0a0b5; font-size:.95rem; }
+    #cases .report-note { font-size:.82rem; margin-top:1.75rem; }
+    #cases .report-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; align-items:start; }
+    #cases .case-report { display:flex; flex-direction:column; min-width:0; background:linear-gradient(155deg,#1c1c29,#15151e); border:1px solid rgba(255,255,255,.09); border-radius:20px; padding:24px 20px; transition:opacity .55s ease,transform .55s ease,border-color .25s ease; }
+    #cases .report-top { display:flex; justify-content:space-between; align-items:center; gap:8px; color:#ff996d; font-size:.68rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; }
+    #cases .report-top span:last-child { color:#9292aa; white-space:nowrap; font-size:.65rem; }
+    #cases .case-report h3 { font-size:1.23rem; font-weight:750; line-height:1.35; color:#f5f5fa; margin:12px 0 24px; min-height:2.7em; }
+    #cases .report-metric-label { font-size:.79rem; color:#a5a5bb; margin-bottom:5px; }
+    #cases .report-values { display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+    #cases .report-old { color:#a5a5b8; font-size:1.2rem; text-decoration:line-through; }
+    #cases .report-arrow { color:#85859d; }
+    #cases .report-values strong { color:#4fdda2; font-size:clamp(1.6rem,2.4vw,2.1rem); line-height:1.25; letter-spacing:-.04em; }
+    #cases .report-bars { display:grid; gap:6px; margin:20px 0 22px; }
+    #cases .report-bar-label { color:#a5a5bb; font-size:.73rem; }
+    #cases .report-track { height:9px; border-radius:10px; background:#282838; overflow:hidden; }
+    #cases .report-track i { display:block; height:100%; width:100%; background:#555568; border-radius:10px; transform-origin:left; }
+    #cases .report-track-after i { width:var(--ratio); background:#4fdda2; }
+    #cases .case-report.visible .report-track i { animation:report-grow .9s cubic-bezier(.22,1,.36,1) both; }
+    #cases .case-report.visible .report-track-after i { animation-delay:.16s; }
+    @keyframes report-grow { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+    #cases .report-kpis { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; padding:17px 0; border-top:1px solid rgba(255,255,255,.09); border-bottom:1px solid rgba(255,255,255,.09); }
+    #cases .report-kpis div { display:flex; flex-direction:column; gap:4px; min-width:0; }
+    #cases .report-kpis strong { font-size:1.08rem; line-height:1.2; color:#f5f5fa; letter-spacing:-.025em; }
+    #cases .report-kpis strong.report-positive { color:#4fdda2; }
+    #cases .report-kpis span { color:#a5a5bb; font-size:.69rem; line-height:1.35; overflow-wrap:anywhere; }
+    #cases .report-details { margin-top:16px; }
+    #cases .report-details summary { display:flex; align-items:center; justify-content:space-between; gap:10px; list-style:none; cursor:pointer; padding:12px 14px; border-radius:9px; background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.12); font-weight:600; font-size:.85rem; color:#f5f5fa; }
+    #cases .report-details summary::-webkit-details-marker { display:none; }
+    #cases .report-details summary:focus-visible { outline:2px solid #ff996d; outline-offset:3px; }
+    #cases .report-details summary span { width:8px; height:8px; border-right:1.5px solid #ff996d; border-bottom:1.5px solid #ff996d; transform:rotate(45deg); margin:0 3px 4px 0; }
+    #cases .report-details[open] summary span { transform:rotate(225deg); margin-bottom:0; }
+    #cases .report-detail-content { padding-top:12px; }
+    #cases .report-table-head,#cases .report-table-row { display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:8px; align-items:center; padding:8px 0; font-size:.75rem; border-bottom:1px solid rgba(255,255,255,.07); }
+    #cases .report-table-head { font-size:.68rem; color:#a5a5bb; }
+    #cases .report-table-row { color:#b9b9cd; }
+    #cases .report-table-row strong { color:#4fdda2; }
+    #cases .report-detail-content p { margin-top:13px; font-size:.83rem; color:#b9b9cd; line-height:1.65; }
+    @media (max-width:980px) { #cases .report-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:620px) { #cases .report-grid { grid-template-columns:1fr; gap:14px; } #cases .case-report h3 { min-height:0; } #cases .case-report { padding:22px 18px; } }
+    @media (prefers-reduced-motion:reduce) { #cases .case-report { opacity:1; transform:none; transition:none; } #cases .report-track i { animation:none!important; } }
+  </style>
 </head>
 <body>
 
@@ -162,7 +205,7 @@ _tmr.push({id: "3786754", type: "pageView", start: (new Date()).getTime()});
 <section class="pain" id="pain">
   <div class="container">
     <div class="section-tag reveal-up">Узнаёте себя?</div>
-    <h2 class="section-title reveal-up">Почему реклама<br><span class="gradient-text">не работает</span></h2>
+    <h2 class="section-title reveal-up">Что мешает вашей рекламе<br><span class="gradient-text">приносить результат</span></h2>
     <div class="pain-grid">
       <div class="pain-card reveal-up">
         <div class="pain-scene" aria-hidden="true">
@@ -171,8 +214,8 @@ _tmr.push({id: "3786754", type: "pageView", start: (new Date()).getTime()});
   <svg viewBox="0 0 220 54" class="pain-chart"><path class="pain-guide" d="M0 13H220 M0 33H220 M0 53H220"/><path class="pain-area" d="M0 46L25 40 48 43 75 29 103 34 130 19 157 22 185 9 220 2V54H0Z"/><path class="pain-line" pathLength="1" d="M0 46L25 40 48 43 75 29 103 34 130 19 157 22 185 9 220 2"/><circle cx="218" cy="3" r="3" fill="#ff854d"/></svg>
   <div class="pain-scene-foot"><span>Заявки</span><strong>0</strong></div>
 </div>
-        <h3>«Деньги вложил — клиентов нет»</h3>
-        <p>Бюджет улетает, а звонков ноль. Директ «работает», но непонятно на кого.</p>
+        <h3>Бюджет расходуется, а заявок нет</h3>
+        <p>Реклама получает показы и клики, но не приводит клиентов. Важно понять, на каком этапе теряются заявки.</p>
       </div>
       <div class="pain-card reveal-up">
         <div class="pain-scene" aria-hidden="true">
@@ -180,8 +223,8 @@ _tmr.push({id: "3786754", type: "pageView", start: (new Date()).getTime()});
   <div class="pain-chat"><div class="pain-bubble">Как там реклама?</div><div class="pain-bubble">Есть результаты?</div><small>Доставлено · ответа нет</small></div>
   <div class="pain-scene-foot"><span>Поддержка</span><strong>—</strong></div>
 </div>
-        <h3>«Прошлый специалист пропал»</h3>
-        <p>Настроил, взял оплату и исчез. А реклама до сих пор сливает бюджет.</p>
+        <h3>Нет прозрачности в работе</h3>
+        <p>Непонятно, куда уходят деньги, какие кампании эффективны и что специалист делает для улучшения результатов.</p>
       </div>
       <div class="pain-card reveal-up">
         <div class="pain-scene" aria-hidden="true">
@@ -189,8 +232,8 @@ _tmr.push({id: "3786754", type: "pageView", start: (new Date()).getTime()});
   <div class="pain-controls"><div><span>Ставки</span><i style="--level:83%"></i></div><div><span>Аудитория</span><i style="--level:36%"></i></div><div><span>Расходы</span><i style="--level:92%"></i></div></div>
   <div class="pain-scene-foot"><span>Эффективность</span><strong>↓</strong></div>
 </div>
-        <h3>«Сам пытался — стало хуже»</h3>
-        <p>Яндекс.Директ выглядит как кабина самолёта. Нажал не туда — минус 50 000 ₽.</p>
+        <h3>Сложно разобраться самостоятельно</h3>
+        <p>Настройки, стратегии и аналитика требуют времени и опыта. Ошибки могут увеличивать стоимость привлечения клиентов.</p>
       </div>
       <div class="pain-card reveal-up">
         <div class="pain-scene" aria-hidden="true">
@@ -198,11 +241,11 @@ _tmr.push({id: "3786754", type: "pageView", start: (new Date()).getTime()});
   <div class="pain-results"><div><b>01</b><span>Конкурент</span><i></i></div><div><b>02</b><span>Конкурент</span><i></i></div><div><b>03</b><span>Конкурент</span><i></i></div></div>
   <div class="pain-scene-foot"><span>Ваш сайт</span><strong>Не найден</strong></div>
 </div>
-        <h3>«Конкуренты везде, а меня нет»</h3>
-        <p>Забиваешь свою нишу — первые три строчки занимают другие. Вас просто не видно.</p>
+        <h3>Клиенты уходят к конкурентам</h3>
+        <p>Потенциальные клиенты ищут ваши товары и услуги, но чаще видят предложения конкурентов.</p>
       </div>
     </div>
-    <p class="pain-bottom reveal-up">Если хоть один пункт — про вас, значит вы попали куда надо.</p>
+    <p class="pain-bottom reveal-up">Начнём с анализа: найдём причины и определим, что поможет вашей рекламе работать эффективнее.</p>
   </div>
 </section>
 
@@ -223,7 +266,8 @@ _tmr.push({id: "3786754", type: "pageView", start: (new Date()).getTime()});
       <p>Я не агентство с 50 менеджерами, которые ведут 300 клиентов одновременно и не помнят как вас зовут.</p>
       <p>Я <b>один человек</b> — и это моё преимущество.</p>
       <p>Когда вы работаете со мной, я лично захожу в ваш рекламный кабинет каждый день. Лично смотрю на цифры. Лично думаю над тем, почему объявление не кликают.</p>
-      <p>За 5 лет в Директе я прошёл всё: сливал чужие бюджеты по незнанию — да, было дело, скрывать не буду. Учился на своих ошибках. И теперь знаю где обычно «течёт» и как это починить быстро.</p>
+      <p>Я лично веду каждый проект: от разработки стратегии до анализа результатов и оптимизации кампаний. Погружаюсь в специфику бизнеса, изучаю аудиторию и ищу возможности для роста.</p>
+      <p>Вы всегда знаете, куда расходуется бюджет, какие результаты приносит реклама и что мы делаем дальше.</p>
       <a href="#write-roman" class="btn-primary" style="margin-top:1.5rem;display:inline-block;">Обсудить проект</a>
     </div>
   </div>
@@ -272,108 +316,83 @@ _tmr.push({id: "3786754", type: "pageView", start: (new Date()).getTime()});
 <section class="cases" id="cases">
   <div class="container">
     <div class="section-tag reveal-up">Результаты</div>
-    <h2 class="section-title reveal-up">Не слова — <span class="gradient-text">цифры</span></h2>
-
-    <div class="cases-grid">
-
-      <!-- КЕЙС 1 -->
-      <div class="case-card reveal-up">
-        <div class="case-front">
-          <div class="case-icon">🏗️</div>
-          <div class="case-niche">Строительная компания</div>
-          <h3>Каркасные дома под ключ</h3>
-          <div class="case-main-stat">
-            <div class="case-was">
-              <span class="case-label">Заявка была</span>
-              <span class="case-price bad">6 200 ₽</span>
-            </div>
-            <div class="case-arrow">→</div>
-            <div class="case-now">
-              <span class="case-label">Заявка стала</span>
-              <span class="case-price good">890 ₽</span>
-            </div>
-          </div>
-          <div class="case-hint">Наведите для деталей</div>
+    <h2 class="section-title reveal-up">Результаты работы <span class="gradient-text">в цифрах</span></h2>
+    <p class="report-subtitle">Как менялись показатели рекламных кампаний после оптимизации.</p>
+    <div class="cases-grid report-grid">
+      <article class="case-report reveal-up">
+        <div class="report-top"><span>Строительная компания</span><span>01 / 03</span></div>
+        <h3>Каркасные дома под ключ</h3>
+        <div class="report-metric-label">Стоимость заявки</div>
+        <div class="report-values"><span class="report-old">6 200 ₽</span><span class="report-arrow" aria-hidden="true">→</span><strong>890 ₽</strong></div>
+        <div class="report-bars" aria-hidden="true">
+          <div class="report-bar-label">До оптимизации</div>
+          <div class="report-track"><i></i></div>
+          <div class="report-bar-label">После оптимизации</div>
+          <div class="report-track report-track-after"><i style="--ratio:14.35%"></i></div>
         </div>
-        <div class="case-back">
-          <div class="case-niche">🏗️ Строительство домов</div>
-          <div class="case-rows">
-            <div class="case-row"><span>Цена клика</span><span class="bad-val">180 ₽</span><span class="arr">→</span><span class="good-val">47 ₽</span></div>
-            <div class="case-row"><span>Заявок/мес</span><span class="bad-val">3 шт</span><span class="arr">→</span><span class="good-val">34 шт</span></div>
-            <div class="case-row"><span>Стоимость заявки</span><span class="bad-val">6 200 ₽</span><span class="arr">→</span><span class="good-val">890 ₽</span></div>
-            <div class="case-row"><span>Срок</span><span></span><span></span><span class="good-val">6 недель</span></div>
-          </div>
-          <p class="case-comment">Клиент пришёл с фразой «Директ не работает». Оказалось — работает, просто был настроен на нецелевую аудиторию. Переписали объявления, почистили ключи. Результат говорит сам за себя.</p>
-          <div class="market-avg">Рынок в нише: 4 000–7 000 ₽/заявка</div>
+        <div class="report-kpis">
+          <div><strong class="report-positive">−86%</strong><span>Стоимость заявки</span></div>
+          <div><strong>34</strong><span>заявки в месяц</span></div><div><strong>6 недель</strong><span>период работы</span></div>
         </div>
-      </div>
-
-      <!-- КЕЙС 2 -->
-      <div class="case-card reveal-up">
-        <div class="case-front">
-          <div class="case-icon">🦷</div>
-          <div class="case-niche">Стоматология</div>
-          <h3>Имплантация и отбеливание</h3>
-          <div class="case-main-stat">
-            <div class="case-was">
-              <span class="case-label">Заявка была</span>
-              <span class="case-price bad">10 000 ₽</span>
-            </div>
-            <div class="case-arrow">→</div>
-            <div class="case-now">
-              <span class="case-label">Заявка стала</span>
-              <span class="case-price good">1 460 ₽</span>
-            </div>
+        <details class="report-details">
+          <summary>Подробнее о кейсе <span aria-hidden="true"></span></summary>
+          <div class="report-detail-content">
+            <div class="report-table-head"><span>Показатель</span><span>До</span><span>После</span></div>
+            <div class="report-table-row"><span>Цена клика</span><span>180 ₽</span><strong>47 ₽</strong></div><div class="report-table-row"><span>Заявки в месяц</span><span>3</span><strong>34</strong></div>
+            <p>Кампании привлекали нецелевую аудиторию. Переписали объявления и уточнили ключевые фразы, чтобы увеличить число обращений и снизить их стоимость.</p>
           </div>
-          <div class="case-hint">Наведите для деталей</div>
+        </details>
+      </article>
+      <article class="case-report reveal-up">
+        <div class="report-top"><span>Стоматология</span><span>02 / 03</span></div>
+        <h3>Имплантация и отбеливание</h3>
+        <div class="report-metric-label">Стоимость заявки</div>
+        <div class="report-values"><span class="report-old">10 000 ₽</span><span class="report-arrow" aria-hidden="true">→</span><strong>1 460 ₽</strong></div>
+        <div class="report-bars" aria-hidden="true">
+          <div class="report-bar-label">До оптимизации</div>
+          <div class="report-track"><i></i></div>
+          <div class="report-bar-label">После оптимизации</div>
+          <div class="report-track report-track-after"><i style="--ratio:14.60%"></i></div>
         </div>
-        <div class="case-back">
-          <div class="case-niche">🦷 Стоматология</div>
-          <div class="case-rows">
-            <div class="case-row"><span>CTR</span><span class="bad-val">1.2%</span><span class="arr">→</span><span class="good-val">7.4%</span></div>
-            <div class="case-row"><span>Бюджет/мес</span><span class="bad-val">80 000 ₽</span><span class="arr">→</span><span class="good-val">60 000 ₽</span></div>
-            <div class="case-row"><span>Звонков/мес</span><span class="bad-val">8 шт</span><span class="arr">→</span><span class="good-val">41 шт</span></div>
-            <div class="case-row"><span>Стоимость заявки</span><span class="bad-val">10 000 ₽</span><span class="arr">→</span><span class="good-val">1 460 ₽</span></div>
-            <div class="case-row"><span>Срок</span><span></span><span></span><span class="good-val">1 месяц</span></div>
+        <div class="report-kpis">
+          <div><strong class="report-positive">−85%</strong><span>Стоимость заявки</span></div>
+          <div><strong>41</strong><span>звонок в месяц</span></div><div><strong>1 месяц</strong><span>период работы</span></div>
+        </div>
+        <details class="report-details">
+          <summary>Подробнее о кейсе <span aria-hidden="true"></span></summary>
+          <div class="report-detail-content">
+            <div class="report-table-head"><span>Показатель</span><span>До</span><span>После</span></div>
+            <div class="report-table-row"><span>CTR</span><span>1,2%</span><strong>7,4%</strong></div><div class="report-table-row"><span>Бюджет в месяц</span><span>80 000 ₽</span><strong>60 000 ₽</strong></div><div class="report-table-row"><span>Звонки в месяц</span><span>8</span><strong>41</strong></div>
+            <p>Перераспределили рекламный бюджет в пользу эффективных кампаний. Количество звонков выросло, а ежемесячные расходы сократились.</p>
           </div>
-          <p class="case-comment">Бюджет был больше — звонков меньше. Урезали бюджет, перераспределили на рабочие кампании. Заявок стало в 5 раз больше, а тратить стали меньше.</p>
-          <div class="market-avg">Рынок в нише: 1 500–3 000 ₽/заявка</div>
+        </details>
+      </article>
+      <article class="case-report reveal-up">
+        <div class="report-top"><span>Интернет-магазин</span><span>03 / 03</span></div>
+        <h3>Товары для дома</h3>
+        <div class="report-metric-label">Стоимость заказа</div>
+        <div class="report-values"><span class="report-old">2 100 ₽</span><span class="report-arrow" aria-hidden="true">→</span><strong>590 ₽</strong></div>
+        <div class="report-bars" aria-hidden="true">
+          <div class="report-bar-label">До оптимизации</div>
+          <div class="report-track"><i></i></div>
+          <div class="report-bar-label">После оптимизации</div>
+          <div class="report-track report-track-after"><i style="--ratio:28.10%"></i></div>
         </div>
-      </div>
-
-      <!-- КЕЙС 3 -->
-      <div class="case-card reveal-up">
-        <div class="case-front">
-          <div class="case-icon">🛒</div>
-          <div class="case-niche">Интернет-магазин</div>
-          <h3>Товары для дома</h3>
-          <div class="case-main-stat">
-            <div class="case-was">
-              <span class="case-label">Заявка была</span>
-              <span class="case-price bad">2 100 ₽</span>
-            </div>
-            <div class="case-arrow">→</div>
-            <div class="case-now">
-              <span class="case-label">Заявка стала</span>
-              <span class="case-price good">590 ₽</span>
-            </div>
+        <div class="report-kpis">
+          <div><strong class="report-positive">−72%</strong><span>Стоимость заказа</span></div>
+          <div><strong>79</strong><span>заказов в месяц</span></div><div><strong>2 месяца</strong><span>период работы</span></div>
+        </div>
+        <details class="report-details">
+          <summary>Подробнее о кейсе <span aria-hidden="true"></span></summary>
+          <div class="report-detail-content">
+            <div class="report-table-head"><span>Показатель</span><span>До</span><span>После</span></div>
+            <div class="report-table-row"><span>Доля рекламных расходов</span><span>68%</span><strong>19%</strong></div><div class="report-table-row"><span>Заказы в месяц</span><span>22</span><strong>79</strong></div>
+            <p>Пересобрали рекламные кампании, включая товарные кампании, ретаргетинг и смарт-баннеры. Снизили долю рекламных расходов и увеличили количество заказов.</p>
           </div>
-          <div class="case-hint">Наведите для деталей</div>
-        </div>
-        <div class="case-back">
-          <div class="case-niche">🛒 Ecommerce</div>
-          <div class="case-rows">
-            <div class="case-row"><span>ДРР</span><span class="bad-val">68%</span><span class="arr">→</span><span class="good-val">19%</span></div>
-            <div class="case-row"><span>Стоимость заказа</span><span class="bad-val">2 100 ₽</span><span class="arr">→</span><span class="good-val">590 ₽</span></div>
-            <div class="case-row"><span>Заказов/мес</span><span class="bad-val">22 шт</span><span class="arr">→</span><span class="good-val">79 шт</span></div>
-            <div class="case-row"><span>Срок</span><span></span><span></span><span class="good-val">2 месяца</span></div>
-          </div>
-          <p class="case-comment">Реклама съедала больше половины выручки — это не реклама, это чёрная дыра. Пересобрали всё с нуля: товарные кампании, ретаргетинг, смарт-баннеры. ДРР упал в 3.5 раза.</p>
-          <div class="market-avg">Рынок в нише: 800–1 500 ₽/заявка</div>
-        </div>
-      </div>
-
+        </details>
+      </article>
     </div>
+    <p class="report-note">Результаты отдельных проектов зависят от ниши, бюджета и исходных условий.</p>
   </div>
 </section>
 
