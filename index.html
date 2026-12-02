@@ -21,6 +21,53 @@ _tmr.push({id: "3786754", type: "pageView", start: (new Date()).getTime()});
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css"/>
+  <style id="pain-motion-v2">
+    #pain .pain-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
+    #pain .pain-card { text-align:left; padding: 15px 15px 22px; background:linear-gradient(155deg,#1c1c29,#15151e); border:1px solid rgba(255,255,255,.09); border-radius:20px; transition:opacity .55s ease,transform .55s cubic-bezier(.22,1,.36,1),border-color .25s,box-shadow .25s; }
+    #pain .pain-card.reveal-up { transform:translateY(12px); }
+    #pain .pain-card.reveal-up.visible { transform:none; }
+    #pain .pain-card h3 { margin:18px 4px 8px; line-height:1.4; font-size:1.03rem; }
+    #pain .pain-card p { margin:0 4px; color:#a0a0b5; font-size:.88rem; }
+    #pain .pain-scene { height:168px; display:flex; flex-direction:column; gap:9px; padding:12px; border:1px solid rgba(255,255,255,.08); border-radius:12px; background:radial-gradient(ellipse at 100% 0%,rgba(255,92,0,.09),transparent 65%),#101018; color:#b5b5c8; overflow:hidden; font-size:10px; line-height:1.3; }
+    #pain .pain-scene-head,#pain .pain-scene-foot { display:flex; align-items:center; justify-content:space-between; gap:5px; font-size:10px; font-weight:600; }
+    #pain .pain-scene-head { color:#b9b9cc; }
+    #pain .pain-status,#pain .pain-offline { color:#ff996d; font-size:9px; white-space:nowrap; }
+    #pain .pain-offline i { display:inline-block; width:6px; height:6px; border-radius:50%; background:#81819b; margin-right:3px; }
+    #pain .pain-scene-foot { margin-top:auto; padding-top:8px; border-top:1px solid rgba(255,255,255,.08); }
+    #pain .pain-scene-foot strong { color:#ff996d; font-size:11px; }
+    #pain .pain-metric { color:#f1f1f8; font-size:17px; font-weight:700; letter-spacing:-.4px; }
+    #pain .pain-metric strong { color:#ff854d; }
+    #pain .pain-chart { display:block; width:100%; height:49px; overflow:visible; }
+    #pain .pain-guide { fill:none; stroke:#2b2b3a; stroke-width:1; stroke-dasharray:3 4; }
+    #pain .pain-area { fill:rgba(255,92,0,.1); }
+    #pain .pain-line { fill:none; stroke:#ff854d; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    #pain .pain-chat { display:flex; flex-direction:column; align-items:flex-end; gap:6px; }
+    #pain .pain-bubble { background:#272738; border:1px solid #333346; color:#e7e7f2; padding:7px 9px; border-radius:9px 9px 2px 9px; font-size:10px; }
+    #pain .pain-chat small { font-size:9px; color:#9292ac; }
+    #pain .pain-controls { display:grid; gap:12px; margin:4px 0; }
+    #pain .pain-controls div { display:grid; grid-template-columns:61px 1fr; align-items:center; gap:7px; }
+    #pain .pain-controls i { position:relative; height:4px; background:#303041; border-radius:9px; }
+    #pain .pain-controls i::before { content:''; display:block; width:var(--level); height:100%; border-radius:9px; background:linear-gradient(90deg,#9b442e,#ff854d); }
+    #pain .pain-controls i::after { content:''; position:absolute; left:var(--level); top:50%; width:8px; height:8px; border-radius:50%; background:#ff986e; transform:translate(-50%,-50%); }
+    #pain .pain-results { display:grid; gap:6px; }
+    #pain .pain-results div { display:flex; gap:7px; align-items:center; padding:6px; border-radius:5px; background:#222230; font-size:10px; }
+    #pain .pain-results b { color:#ff996d; font-size:9px; }
+    #pain .pain-results i { margin-left:auto; width:20%; height:3px; border-radius:5px; background:#45455b; }
+    #pain .pain-card.visible .pain-line { animation:pain-draw 1.15s ease-out both; }
+    #pain .pain-card.visible .pain-bubble { animation:pain-enter .65s ease-out both; }
+    #pain .pain-card.visible .pain-bubble:nth-child(2) { animation-delay:.18s; }
+    #pain .pain-card.visible .pain-controls i::before { transform-origin:left; animation:pain-fill .9s ease-out both; }
+    #pain .pain-card.visible .pain-results div { animation:pain-enter .6s ease-out both; }
+    #pain .pain-card.visible .pain-results div:nth-child(2) { animation-delay:.12s; }
+    #pain .pain-card.visible .pain-results div:nth-child(3) { animation-delay:.24s; }
+    @keyframes pain-draw { from { stroke-dasharray:1; stroke-dashoffset:1; } to { stroke-dasharray:1; stroke-dashoffset:0; } }
+    @keyframes pain-enter { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:none; } }
+    @keyframes pain-fill { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+    @media (hover:hover) and (pointer:fine) { #pain .pain-card.visible:hover { transform:translateY(-3px); border-color:rgba(255,133,77,.4); box-shadow:0 12px 30px rgba(0,0,0,.22); } }
+    @media (max-width:1000px) { #pain .pain-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:540px) { #pain .pain-grid { grid-template-columns:1fr; gap:12px; } #pain .pain-card { padding:14px 14px 20px; } }
+    @media (prefers-reduced-motion:reduce) { #pain .reveal-up { opacity:1; transform:none; transition:none; } #pain .pain-card *,#pain .pain-card *::before { animation:none!important; transition:none!important; } }
+  </style>
 
   <!-- ======================================================
        ЯНДЕКС МЕТРИКА
@@ -118,22 +165,39 @@ _tmr.push({id: "3786754", type: "pageView", start: (new Date()).getTime()});
     <h2 class="section-title reveal-up">Почему реклама<br><span class="gradient-text">не работает</span></h2>
     <div class="pain-grid">
       <div class="pain-card reveal-up">
-        <div class="pain-icon">😤</div>
+        <div class="pain-scene" aria-hidden="true">
+  <div class="pain-scene-head"><span>Расходы</span><span class="pain-status">↗ Растут</span></div>
+  <div class="pain-metric">Бюджет <strong>↓</strong></div>
+  <svg viewBox="0 0 220 54" class="pain-chart"><path class="pain-guide" d="M0 13H220 M0 33H220 M0 53H220"/><path class="pain-area" d="M0 46L25 40 48 43 75 29 103 34 130 19 157 22 185 9 220 2V54H0Z"/><path class="pain-line" pathLength="1" d="M0 46L25 40 48 43 75 29 103 34 130 19 157 22 185 9 220 2"/><circle cx="218" cy="3" r="3" fill="#ff854d"/></svg>
+  <div class="pain-scene-foot"><span>Заявки</span><strong>0</strong></div>
+</div>
         <h3>«Деньги вложил — клиентов нет»</h3>
         <p>Бюджет улетает, а звонков ноль. Директ «работает», но непонятно на кого.</p>
       </div>
       <div class="pain-card reveal-up">
-        <div class="pain-icon">😵</div>
+        <div class="pain-scene" aria-hidden="true">
+  <div class="pain-scene-head"><span>Чат со специалистом</span><span class="pain-offline"><i></i> Нет в сети</span></div>
+  <div class="pain-chat"><div class="pain-bubble">Как там реклама?</div><div class="pain-bubble">Есть результаты?</div><small>Доставлено · ответа нет</small></div>
+  <div class="pain-scene-foot"><span>Поддержка</span><strong>—</strong></div>
+</div>
         <h3>«Прошлый специалист пропал»</h3>
         <p>Настроил, взял оплату и исчез. А реклама до сих пор сливает бюджет.</p>
       </div>
       <div class="pain-card reveal-up">
-        <div class="pain-icon">🤯</div>
+        <div class="pain-scene" aria-hidden="true">
+  <div class="pain-scene-head"><span>Настройки кампании</span><span class="pain-status">! Риск</span></div>
+  <div class="pain-controls"><div><span>Ставки</span><i style="--level:83%"></i></div><div><span>Аудитория</span><i style="--level:36%"></i></div><div><span>Расходы</span><i style="--level:92%"></i></div></div>
+  <div class="pain-scene-foot"><span>Эффективность</span><strong>↓</strong></div>
+</div>
         <h3>«Сам пытался — стало хуже»</h3>
         <p>Яндекс.Директ выглядит как кабина самолёта. Нажал не туда — минус 50 000 ₽.</p>
       </div>
       <div class="pain-card reveal-up">
-        <div class="pain-icon">😰</div>
+        <div class="pain-scene" aria-hidden="true">
+  <div class="pain-scene-head"><span>Поисковая выдача</span><span class="pain-status">Нет в топе</span></div>
+  <div class="pain-results"><div><b>01</b><span>Конкурент</span><i></i></div><div><b>02</b><span>Конкурент</span><i></i></div><div><b>03</b><span>Конкурент</span><i></i></div></div>
+  <div class="pain-scene-foot"><span>Ваш сайт</span><strong>Не найден</strong></div>
+</div>
         <h3>«Конкуренты везде, а меня нет»</h3>
         <p>Забиваешь свою нишу — первые три строчки занимают другие. Вас просто не видно.</p>
       </div>
